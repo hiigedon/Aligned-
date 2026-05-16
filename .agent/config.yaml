@@ -1,0 +1,110 @@
+# Hermes Agent Configuration
+# Reference: https://guide.mahiru.my.id/id/
+
+# === Model ===
+model:
+  default: "your-model-name"          # Model utama
+  provider: "custom"                   # custom / openrouter / openai / anthropic
+  base_url: "https://api.example.com/v1"
+
+# Fallback: auto-failover pada 429/529/503/connection failure
+# fallback:
+#   model: "fallback-model-name"
+#   provider: "openrouter"
+
+# === Agent Behavior ===
+agent:
+  max_turns: 300
+  tool_use_enforcement: auto
+  reasoning_effort: medium
+
+# === Approvals ===
+approvals:
+  mode: yolo                           # yolo / smart / always
+  cron_mode: deny                      # deny / allow
+  timeout: 30                          # detik
+
+# === Terminal ===
+terminal:
+  backend: local                       # local / docker
+  timeout: 180
+  persistent_shell: true
+  # resource_limits:
+  #   max_memory: "2g"
+  #   max_cpu: "2"
+
+# === Code Execution ===
+code_execution:
+  mode: project
+  timeout: 300
+  max_tool_calls: 50
+
+# === Browser ===
+browser:
+  engine: auto                         # auto / camofox / playwright / cdp
+  record_sessions: false
+  dialog_policy: dismiss
+  # humanize: true                     # anti-detect mode
+  # fingerprint_randomization: true
+
+# === Memory ===
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  provider: holographic
+  nudge_interval: 10                   # setiap N turns, nudge memory flush
+  flush_min_turns: 5
+
+# === Delegation (Sub-agents) ===
+delegation:
+  max_concurrent_children: 3
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+  subagent_auto_approve: true
+
+# === Compression ===
+compression:
+  enabled: true
+  threshold: 0.2                       # compress ketika context usage > 20%
+  protect_last_n: 20                   # jangan compress 20 turn terakhir
+
+# === Display ===
+display:
+  personality: concise                 # helpful / concise / technical / creative / kawaii
+  streaming: true
+  language: id                         # bahasa default output
+  show_cost: true
+
+# === Security ===
+security:
+  redact_secrets: true
+  tirith_enabled: true
+  redact_pii: true
+
+# === Sessions ===
+sessions:
+  auto_prune: true
+  retention_days: 90
+
+# === Platforms (opsional) ===
+# platforms:
+#   discord:
+#     token_path: "~/.agent/credentials/discord-token.env"
+#     auto_join: false
+#   telegram:
+#     token_path: "~/.agent/credentials/telegram-bot.env"
+
+# === Cron (opsional) ===
+# cron:
+#   - name: "daily-report"
+#     schedule: "0 9 * * *"
+#     task: "Generate daily summary and post to Discord"
+#   - name: "wallet-check"
+#     schedule: "*/30 * * * *"
+#     task: "Check wallet balances, alert if below threshold"
+
+# === Skills (opsional) ===
+# skills:
+#   external_dirs:
+#     - "~/.agent/skills/"
+#   disabled: []
